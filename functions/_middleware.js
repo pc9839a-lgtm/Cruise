@@ -14,7 +14,7 @@ const BRAND_TO = '오케이크루즈';
 const NAVER_CAFE_URL = 'https://cafe.naver.com/okayrental';
 const SITE_ORIGIN = 'https://cruiseplay-dyt.pages.dev';
 const ADSENSE_CLIENT = 'ca-pub-1906196934401001';
-const ADSENSE_CONNECT_SCRIPT = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>`;
+const ADSENSE_CONNECT_SCRIPT = `<script data-cruise-adsense-production>(function(){if(location.origin!==${JSON.stringify(SITE_ORIGIN)}||navigator.webdriver)return;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}";document.head.appendChild(s)})();</script>`;
 const EARLY_QUERY_GUARD = `<script>(function(){try{var u=new URL(location.href);var n=new URLSearchParams();var rules={agent:40,utm_source:80,utm_medium:80,utm_campaign:80,inquiryType:40};Object.keys(rules).forEach(function(k){var v=(u.searchParams.get(k)||'').replace(/[\\u0000-\\u001f\\u007f<>]/g,'').trim().slice(0,rules[k]);if(!v)return;if(k==='agent'&&!/^[A-Za-z0-9_-]+$/.test(v))return;if(k==='inquiryType'&&!/^[A-Za-z0-9_-]+$/.test(v))return;n.set(k,v)});if(u.searchParams.get('openInquiry')==='1')n.set('openInquiry','1');var s=n.toString();var clean=u.pathname+(s?'?'+s:'')+u.hash;if(clean!==u.pathname+u.search+u.hash)history.replaceState(null,'',clean)}catch(e){}})();</script>`;
 const RSS_DISCOVERY_LINK = '<link rel="alternate" type="application/rss+xml" title="오케이크루즈 콘텐츠 RSS" href="/rss.xml" />';
 const PARTNER_EDGE_STYLE = `<style id="partner-edge-image-fix">\n.hero-bg{display:block!important;opacity:1!important;visibility:visible!important}\n#partnerKakaoConsult,.partner-kakao-consult{display:none!important}\n</style>`;
@@ -232,7 +232,7 @@ export async function onRequest(context) {
   const isHomepage = pathname === '/';
   const isBlogIndex = pathname === '/blog' || pathname === '/blog/';
   const isBlog = isBlogIndex || pathname.startsWith('/blog/');
-  const includeAdsense = isHomepage || isBlog;
+  const includeAdsense = new URL(context.request.url).origin === SITE_ORIGIN && response.status === 200 && (isHomepage || isBlog);
   const includePartnerLink = isMembership;
 
   if (isCommercial) {
