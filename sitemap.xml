@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cruiseplay-dyt.pages.dev/</loc><lastmod>2026-10-13</lastmod></url>
-  <url><loc>https://cruiseplay-dyt.pages.dev/blog/</loc><lastmod>2026-11-04</lastmod></url>
+  <url><loc>https://cruiseplay-dyt.pages.dev/blog/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://cruiseplay-dyt.pages.dev/blog/msc-bella-fantastica-aurea-yacht-club-comparison/</loc><lastmod>2026-11-04</lastmod></url>
   <url><loc>https://cruiseplay-dyt.pages.dev/blog/cruise-family-4-guests-one-vs-two-cabins/</loc><lastmod>2026-11-04</lastmod></url>
   <url><loc>https://cruiseplay-dyt.pages.dev/blog/2027-alaska-cruise-seattle-vancouver-glacier-guide/</loc><lastmod>2026-09-20</lastmod></url>
@@ -77,4 +77,6 @@
 <url><loc>https://cruiseplay-dyt.pages.dev/blog/2027-rome-mediterranean-cruise-barcelona-comparison/</loc><lastmod>2026-09-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>  <url><loc>https://cruiseplay-dyt.pages.dev/tools/trip-budget/</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://cruiseplay-dyt.pages.dev/editorial-policy/</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://cruiseplay-dyt.pages.dev/blog/2027-verified-sailings/</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>https://cruiseplay-dyt.pages.dev/blog/nagasaki-cruise-port-independent-shore-excursion-route/</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url></urlset>
+<url><loc>https://cruiseplay-dyt.pages.dev/blog/nagasaki-cruise-port-independent-shore-excursion-route/</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cruiseplay-dyt.pages.dev/blog/cruise-mid-voyage-embarkation-disembarkation-guide/</loc><lastmod>2026-12-04</lastmod></url>
+</urlset>

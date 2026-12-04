@@ -1,6 +1,17 @@
 {
   "posts": [
     {
+      "slug": "cruise-mid-voyage-embarkation-disembarkation-guide",
+      "category": "출발항·예약",
+      "title": "크루즈 중간 승선·중도 하선 가능할까? 예약 전 승인과 환불 위험 확인법",
+      "summary": "크루즈를 출발항이 아닌 기항지에서 타거나 마지막 항구보다 먼저 내릴 수 있을까요? 선사별 공식 안내 차이, 부산 등 기항지에서의 승하선 판단 기준, 환불 불가 예약의 위험과 영문 승인 요청 양식까지 확인하세요.",
+      "thumbnail_url": "https://cruiseplay-dyt.pages.dev/img/og-image.jpg",
+      "tag_text": "크루즈중간승선,크루즈중도하선,크루즈부분탑승,다운라인,크루즈예약",
+      "published_at": "2026-12-04",
+      "updated_at": "2026-12-04",
+      "sort_order": -55
+    },
+    {
       "slug": "nagasaki-cruise-port-independent-shore-excursion-route",
       "category": "기항지정보",
       "title": "나가사키 크루즈 기항지 자유여행: 마쓰가에항 도보·트램 동선과 복귀시간",
