@@ -57,7 +57,7 @@ function updateRangeBackground(range) {
   const max = Number(range.max);
   const value = Number(range.value);
   const percent = ((value - min) / (max - min)) * 100;
-  range.style.background = `linear-gradient(90deg, #2e66ff 0%, #2e66ff ${percent}%, rgba(12,24,48,0.16) ${percent}%, rgba(12,24,48,0.16) 100%)`;
+  range.style.background = `linear-gradient(90deg, #315a80 0%, #315a80 ${percent}%, #d5dee6 ${percent}%, #d5dee6 100%)`;
   range.setAttribute('aria-valuetext', formatUsd(value));
 }
 
