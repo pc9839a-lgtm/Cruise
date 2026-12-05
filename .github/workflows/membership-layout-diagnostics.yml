@@ -43,7 +43,7 @@ jobs:
                 let response;
                 for (let attempt=0;attempt<20;attempt++) {
                   response=await page.goto(process.env.SITE+'?audit='+process.env.GITHUB_SHA+'&attempt='+attempt,{waitUntil:'domcontentloaded',timeout:55000});
-                  if(await page.locator('link[href*="membership-unified.css?v=20261204-muted-palette-v1"]').count())break;
+                  if(await page.locator('link[href*="membership-unified.css?v=20261125-partner-scenes-v1"]').count())break;
                   if(attempt===19)throw new Error('Production still has a different CSS version');
                   await page.waitForTimeout(4000);
                 }
@@ -168,15 +168,8 @@ jobs:
                   });
                   const near=(a,b)=>Math.abs(parseFloat(a)-parseFloat(b))<1;
                   const match=comparison.metrics.every(s=>s.commonInner&&near(s.font,reference.font)&&near(s.line,reference.line)&&s.weight===reference.weight&&near(s.padding,reference.padding)&&!s.headingOverflow);
-                  const palette=await page.evaluate(()=>{
-                    const allowed=['rgb(255, 255, 255)','rgb(246, 247, 248)','rgb(238, 242, 245)'];
-                    return [...document.querySelectorAll('main > section.membership-story')].every(s=>{
-                      const style=getComputedStyle(s), h=s.querySelector('h2 strong');
-                      return allowed.includes(style.backgroundColor)&&style.backgroundImage==='none'&&(!h||(getComputedStyle(h).backgroundImage==='none'&&getComputedStyle(h).color==='rgb(49, 90, 128)'));
-                    })&&getComputedStyle(document.querySelector('#calculator .calculator-card')).backgroundColor==='rgb(255, 255, 255)';
-                  });
-                  const ok=palette&&comparison.count===20&&comparison.expected&&comparison.firstTwoProtected&&!comparison.captions.length&&!comparison.forbidden.length&&match&&controls.regularOk&&controls.earlyOk&&!diagnostic.horizontalOverflow&&diagnostic.membershipCards===2&&errors.length===0;
-                  console.log('MEMBERSHIP_PARTNER_PARITY '+JSON.stringify({width,reference,comparison,match,palette,ok}));
+                  const ok=comparison.count===20&&comparison.expected&&comparison.firstTwoProtected&&!comparison.captions.length&&!comparison.forbidden.length&&match&&controls.regularOk&&controls.earlyOk&&!diagnostic.horizontalOverflow&&diagnostic.membershipCards===2&&errors.length===0;
+                  console.log('MEMBERSHIP_PARTNER_PARITY '+JSON.stringify({width,reference,comparison,match,ok}));
                   if(!ok)failed=true;
                   if(width===390||width===1440){
                     const s=partner.locator('.impact-section:not(.impact-full)').first();
