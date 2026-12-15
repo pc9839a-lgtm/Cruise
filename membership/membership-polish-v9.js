@@ -263,7 +263,6 @@
     if (!trust) {
       trust = make('section', 'trust-proof', `
         <div class="pmx-inner">
-          <span class="pmx-kicker pmx-enter">INGROUP · INCRUISES</span>
           <h2 class="pmx-big-title pmx-enter"><strong>10년 넘게 운영된</strong><br>글로벌 여행 멤버십</h2>
           <div class="pmx-trust-grid">
             <article><strong data-pmx-count="10" data-pmx-suffix="년+">10년+</strong><span>운영 이력</span><em>2015년부터</em></article>

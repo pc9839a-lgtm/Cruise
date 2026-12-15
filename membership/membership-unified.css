@@ -4349,7 +4349,7 @@ body { padding-bottom: calc(94px + env(safe-area-inset-bottom)); }
 }
 .membership-story :is(.mxp-step,.membership-v3-criterion)>strong{font-size:inherit;font-weight:900;line-height:1.3;word-break:keep-all}
 .membership-story .mxp-step+.mxp-step{border-left:1px solid var(--scene-line)}
-.membership-story .membership-v3-ingroup strong{color:var(--scene-accent)}
+.membership-story .membership-v3-member-booking strong{color:var(--scene-accent)}
 .membership-story .membership-v3-criteria-grid{gap:8px 20px;border-block:1px solid var(--scene-line);padding:18px 0}
 .membership-story .impact-med-route{
   width:min(900px,100%);margin:34px auto 0;border-top:1px solid var(--scene-line);

@@ -29,7 +29,7 @@ export async function onRequest(context) {
           '<div class="membership-bottom-cta" role="navigation" aria-label="멤버십 선택 바로가기"><div class="membership-bottom-cta-inner"><a href="#plans">내 멤버십 선택하기</a></div></div>' +
           '<script defer src="/membership/membership-scaffold-v1.js?v=20261125-partner-scenes-v1"></script>' +
           '<script defer src="/membership/membership-canonical-stage-v1.js?v=20261111-mobile5"></script>' +
-          '<script defer src="/membership/membership-section3-port-v1.js?v=20261125-partner-scenes-v1"></script>' +
+          '<script defer src="/membership/membership-section3-port-v1.js?v=20261215-brand-cleanup-v1"></script>' +
           '<script defer src="/membership/membership-section4-moving-hotel-v1.js?v=20261125-partner-scenes-v1"></script>' +
           '<script defer src="/membership/membership-impact-flow-v1.js?v=20261125-partner-scenes-v1"></script>' +
           '<script defer src="/membership/membership-section6-price-barrier-v1.js?v=20261125-partner-scenes-v1"></script>' +

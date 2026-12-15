@@ -27,7 +27,7 @@
             <article class="mxp-step"><strong>홈쇼핑</strong></article>
             <article class="mxp-step"><strong>상조 전환</strong></article>
             <article class="mxp-step"><strong>선사홈페이지</strong></article>
-            <article class="mxp-step membership-v3-ingroup"><strong>인그룹</strong></article>
+            <article class="mxp-step membership-v3-member-booking"><strong>회원제 예약</strong></article>
           </div>
 
         </div>
