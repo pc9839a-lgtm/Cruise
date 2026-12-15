@@ -167,7 +167,24 @@ async function rewriteBrandInResponse(response, contentType) {
   });
 }
 
+// Temporary, reversible access pause. Set false to restore the original site.
+const SITE_ACCESS_PAUSED = true;
+
+function accessPausedResponse(request) {
+  const body = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>사이트 이용 일시 중단</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;text-align:center;background:#fff;color:#202124}h1{font-size:22px;line-height:1.5;font-weight:600;margin:0}</style></head><body><main><h1>현재 사이트 이용이 일시 중단되었습니다.</h1></main></body></html>';
+  return new Response(request.method === 'HEAD' ? null : body, {
+    status: 503,
+    headers: {
+      'Content-Type': 'text/html; charset=UTF-8',
+      'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+      'Retry-After': '3600',
+      'X-Content-Type-Options': 'nosniff'
+    }
+  });
+}
+
 export async function onRequest(context) {
+  if (SITE_ACCESS_PAUSED) return accessPausedResponse(context.request);
   const pathname = new URL(context.request.url).pathname;
   if (shouldBypassHtmlMiddleware(pathname)) return context.next();
 
