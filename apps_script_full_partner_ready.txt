@@ -100,10 +100,11 @@ function doGet(e) {
     }
 
     if (action === 'agent_signup') {
-      return createJsonOrJsonpOutput_(
-        getAgentSignupPayloadResponse_(params),
-        params.callback
-      );
+      return createJsonOrJsonpOutput_({
+        success: false,
+        signup_url: '',
+        message: '멤버십 상담 문의를 이용해 주세요.'
+      }, params.callback);
     }
 
     return createJsonOrJsonpOutput_({
@@ -267,7 +268,6 @@ function getActiveAgents_(store) {
         agent_code: firstNonEmpty_(row.agent_code, row.code),
         agent_name: firstNonEmpty_(row.agent_name, row.name),
         email: firstNonEmpty_(row.email, row.receiver_email),
-        signup_url: firstNonEmpty_(row.signup_url, row.membership_url),
         is_active: firstNonEmpty_(row.is_active, row.use_yn, row.display_yn, row.active, 'Y')
       };
     })
@@ -286,19 +286,6 @@ function findAgent_(agents, agentCode) {
     }
   }
   return null;
-}
-
-function getAgentSignupPayloadResponse_(params) {
-  const agentCode = toText_(params && params.agent);
-  const agents = getActiveAgentsCached_();
-  const matchedAgent = findAgent_(agents, agentCode);
-
-  return {
-    success: !!(matchedAgent && toText_(matchedAgent.signup_url)),
-    agent_code: matchedAgent ? toText_(matchedAgent.agent_code) : '',
-    agent_name: matchedAgent ? toText_(matchedAgent.agent_name) : '',
-    signup_url: matchedAgent ? toText_(matchedAgent.signup_url) : ''
-  };
 }
 
 /* =========================

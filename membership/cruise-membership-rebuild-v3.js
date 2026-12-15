@@ -33,12 +33,8 @@ const notices = [
 
 const state = {
   exchangeRate: DEFAULT_RATE,
-  mode: 'general',
-  membershipSignupUrl: '',
-  agentCode: ''
+  mode: 'general'
 };
-
-const AGENT_API_URL = 'https://script.google.com/macros/s/AKfycbwcgILUioi3I3ndTIrnlZ9KtdN-YxpwCQaLEcradUc1vDZfsa-jSwllYfSdOju4vj8/exec';
 
 function formatUsd(value) {
   return `$${Number(value).toLocaleString('en-US')}`;
@@ -61,6 +57,18 @@ function updateRangeBackground(range) {
   range.setAttribute('aria-valuetext', formatUsd(value));
 }
 
+function getMembershipInquiryHref() {
+  const current = new URLSearchParams(window.location.search);
+  const query = new URLSearchParams({ openInquiry: '1', inquiryType: 'membership' });
+  const agent = String(current.get('agent') || window.CRUISEPLAY_AGENT_CODE || '').trim();
+  if (/^[A-Za-z0-9_-]{1,40}$/.test(agent)) query.set('agent', agent);
+  ['utm_source', 'utm_medium', 'utm_campaign'].forEach((key) => {
+    const value = current.get(key);
+    if (value) query.set(key, value.slice(0, 80));
+  });
+  return '/?' + query.toString() + '#contact';
+}
+
 function renderPlans() {
   const wrap = document.getElementById('planCards');
   if (!wrap) return;
@@ -70,8 +78,7 @@ function renderPlans() {
     const englishName = premium ? 'PREMIUM' : 'CLASSIC';
     const cardType = premium ? 'mx-plan-premium' : 'mx-plan-classic';
     const tagline = premium ? '빠르게 적립' : '가볍게 시작';
-    const signupHref = state.membershipSignupUrl || '#';
-    const signupAttrs = state.membershipSignupUrl ? 'target="_blank" rel="noopener"' : '';
+    const inquiryHref = getMembershipInquiryHref().replace(/&/g, '&amp;');
 
     return `
       <article class="plan-card ${cardType}">
@@ -101,7 +108,7 @@ function renderPlans() {
             </div>
           </div>
         </div>
-        <a href="${signupHref}" class="plan-cta" data-plan-signup-link ${signupAttrs}>${englishName} 시작하기</a>
+        <a href="${inquiryHref}" class="plan-cta" data-plan-inquiry-link>${englishName} 상담 문의</a>
       </article>`;
   }).join('');
 
@@ -196,107 +203,6 @@ async function fetchExchangeRate() {
   updateCalculator();
 }
 
-function getAgentCode() {
-  const params = new URLSearchParams(window.location.search);
-  return String(params.get('agent') || '').trim();
-}
-
-function bindPlanSignupLinks() {
-  document.querySelectorAll('[data-plan-signup-link]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      if (state.membershipSignupUrl) {
-        return;
-      }
-
-      event.preventDefault();
-
-      const goContact = window.confirm(
-        '담당자가 아직 배정되지 않았습니다. 문의하기로 이동하시겠습니까?'
-      );
-
-      if (goContact) {
-        window.location.href = 'https://cruiseplay-dyt.pages.dev/?openInquiry=1&inquiryType=membership';
-      }
-    });
-  });
-}
-
-function jsonpRequest(url, params) {
-  return new Promise((resolve, reject) => {
-    const callbackName = '__membershipJsonp_' + Date.now() + '_' + Math.random().toString(36).slice(2);
-    const script = document.createElement('script');
-    const timeoutId = window.setTimeout(() => {
-      cleanup();
-      reject(new Error('jsonp timeout'));
-    }, 8000);
-
-    function cleanup() {
-      window.clearTimeout(timeoutId);
-      if (script.parentNode) {
-        script.parentNode.removeChild(script);
-      }
-      try {
-        delete window[callbackName];
-      } catch (error) {
-        window[callbackName] = undefined;
-      }
-    }
-
-    const query = new URLSearchParams();
-    Object.keys(params || {}).forEach((key) => {
-      if (params[key] !== undefined && params[key] !== null && params[key] !== '') {
-        query.set(key, String(params[key]));
-      }
-    });
-    query.set('callback', callbackName);
-
-    window[callbackName] = function (data) {
-      cleanup();
-      resolve(data);
-    };
-
-    script.onerror = function () {
-      cleanup();
-      reject(new Error('jsonp load failed'));
-    };
-
-    script.src = url + (url.includes('?') ? '&' : '?') + query.toString();
-    document.body.appendChild(script);
-  });
-}
-
-async function loadMembershipSignupUrl() {
-  state.agentCode = getAgentCode();
-
-  if (!AGENT_API_URL || !state.agentCode) {
-    state.membershipSignupUrl = '';
-    renderPlans();
-    bindPlanSignupLinks();
-    return;
-  }
-
-  try {
-    const data = await jsonpRequest(AGENT_API_URL, {
-      action: 'agent_signup',
-      agent: state.agentCode
-    });
-
-    if (data && data.success && data.signup_url) {
-      state.membershipSignupUrl = String(data.signup_url).trim();
-    } else {
-      state.membershipSignupUrl = '';
-    }
-
-    renderPlans();
-    bindPlanSignupLinks();
-  } catch (error) {
-    state.membershipSignupUrl = '';
-    renderPlans();
-    bindPlanSignupLinks();
-    console.error('membership signup url load failed:', error);
-  }
-}
-
 function setupPlansFloatingCtaObserver() {
   const plansSection = document.getElementById('plans');
   const floatingCta = document.querySelector('.floating-cta');
@@ -373,15 +279,13 @@ function observeReveals() {
   document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => revealObserver.observe(el));
 }
 
-async function init() {
+function init() {
   renderNotices();
   renderPlans();
   bindEvents();
-  bindPlanSignupLinks();
   updateCalculator();
   observeReveals();
   setupPlansFloatingCtaObserver();
-  await loadMembershipSignupUrl();
   fetchExchangeRate();
 }
 
