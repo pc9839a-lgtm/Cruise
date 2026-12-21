@@ -184,10 +184,9 @@ function accessPausedResponse(request) {
 }
 
 // Keep the original site and /partner paused. Only the new inquiry landing
-// and its exact image asset bypass maintenance and legacy HTML injection.
+// bypasses maintenance and legacy HTML injection.
 const CRUISE_PARTNER_PUBLIC_PATHS = new Set([
-  '/cruise-partner', '/cruise-partner/', '/cruise-partner/index.html',
-  '/cruise-partner/experience.webp'
+  '/cruise-partner', '/cruise-partner/', '/cruise-partner/index.html'
 ]);
 
 export async function onRequest(context) {
