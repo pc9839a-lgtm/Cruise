@@ -183,9 +183,33 @@ function accessPausedResponse(request) {
   });
 }
 
+// Keep the original site and /partner paused. Only the new inquiry landing
+// and its exact image asset bypass maintenance and legacy HTML injection.
+const CRUISE_PARTNER_PUBLIC_PATHS = new Set([
+  '/cruise-partner', '/cruise-partner/', '/cruise-partner/index.html',
+  '/cruise-partner/experience.webp'
+]);
+
 export async function onRequest(context) {
+  const url = new URL(context.request.url);
+  const pathname = url.pathname;
+  if (CRUISE_PARTNER_PUBLIC_PATHS.has(pathname)) {
+    if (!['GET', 'HEAD'].includes(context.request.method)) {
+      return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+    }
+    if (pathname === '/cruise-partner' || pathname === '/cruise-partner/index.html') {
+      url.pathname = '/cruise-partner/';
+      return new Response(null, { status: 308, headers: { Location: url.toString(), 'Cache-Control': 'no-store' } });
+    }
+    const response = await context.next();
+    const headers = applySecurityHeaders(new Headers(response.headers));
+    headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+    headers.set('Cache-Control', 'no-store');
+    return new Response(context.request.method === 'HEAD' ? null : response.body, {
+      status: response.status, statusText: response.statusText, headers
+    });
+  }
   if (SITE_ACCESS_PAUSED) return accessPausedResponse(context.request);
-  const pathname = new URL(context.request.url).pathname;
   if (shouldBypassHtmlMiddleware(pathname)) return context.next();
 
   const response = await context.next();
