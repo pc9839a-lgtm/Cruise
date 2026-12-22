@@ -40,15 +40,29 @@
     .section .categories{font-size:14px;color:var(--quiet);margin-bottom:17px;font-weight:500}
     .story{margin-bottom:48px;padding-top:31px;border-top:1px solid var(--line)}
     .story h2{font-size:23px;line-height:1.45;margin:0 0 18px;font-weight:750}
-    .story .gallery{margin:25px 0 23px}
-    .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-    .gallery figure{min-width:0;overflow:hidden;border-radius:9px;background:#303030}
-    .gallery figure:last-child{grid-column:1/-1}
-    .gallery img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center}
-    .gallery figure:last-child img{aspect-ratio:2/1;object-position:center 69%}
-    .gallery .dining img{object-position:center 74%}
-    .gallery .sea-portrait img{object-position:center 65%}
-    .gallery .whirlpool img{object-position:34% 69%}
+    .story .sea-feature{margin:25px 0 24px;overflow:hidden;border-radius:13px;background:#303030}
+    .sea-feature img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;object-position:center 60%}
+    .story-collage{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));aspect-ratio:1.27;gap:8px;margin:25px 0 0}
+    .story-collage figure{min-width:0;min-height:0;overflow:hidden;border-radius:10px;background:#303030}
+    .story-collage figure:first-child{grid-row:span 2}
+    .story-collage img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+    .story-collage .portrait img{object-position:center 67%}
+    .story-collage .ship img{object-position:center 58%}
+    .story-collage .port img{object-position:center 46%}
+    .photo-strip{margin:24px 0 8px;min-width:0}
+    .strip-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .strip-label{font-size:15px;font-weight:650;color:var(--text)}
+    .strip-controls{display:flex;gap:6px;flex:none}
+    .strip-controls[hidden]{display:none}
+    .strip-controls button{width:38px;height:38px;padding:0;background:#303030;color:var(--text);border:1px solid #505050;border-radius:50%;font:inherit;font-size:20px;line-height:1;cursor:pointer}
+    .strip-controls button:disabled{opacity:.35;cursor:default}
+    .strip-controls button:focus-visible,.strip-track:focus-visible{outline:2px solid #f5d64a;outline-offset:3px}
+    .strip-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#777 #303030;padding-bottom:10px;overscroll-behavior-inline:contain}
+    .strip-track figure{flex:0 0 64%;min-width:0;scroll-snap-align:start;overflow:hidden;border-radius:10px;background:#303030}
+    .strip-track img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+    .strip-track .dining img{object-position:center 75%}
+    .strip-track .whirlpool img{object-position:33% 66%}
+    .strip-track figcaption{font-size:13px;font-weight:500;padding:10px 12px;line-height:1.4;color:var(--muted)}
     .story .next-trip{margin:0;font-weight:600;color:var(--text)}
     .button{min-height:63px;display:flex;align-items:center;justify-content:center;gap:12px;background:#f5f5f2;color:#222;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:650;line-height:1.5;transition:background .15s ease}
     .button:hover{background:#e5e5df}
@@ -82,14 +96,14 @@
       .profile .button{min-width:260px}
       .story{padding-top:35px}
       .story h2{font-size:25px}
-      .story .gallery{margin:28px 0 23px}
-      .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
-      .gallery figure:last-child{grid-column:auto}
-      .gallery figure:last-child img{aspect-ratio:1}
+      .story .sea-feature{margin:28px 0 26px}
+      .sea-feature img{aspect-ratio:16/8}
+      .story-collage{aspect-ratio:1.65;gap:10px;margin-top:28px}
+      .strip-track figure{flex-basis:37%}
+      .strip-track img{aspect-ratio:5/4}
       .content{padding-inline:44px}
       .section p{font-size:17px}
       .section h2{font-size:24px}
-      .gallery{gap:8px}
     }
     @media(max-width:360px){.content{padding-inline:20px}.profile{padding-inline:20px}.section h2{font-size:20px}}
     @media(prefers-reduced-motion:reduce){.button{transition:none}}
@@ -111,19 +125,14 @@
         <h2 id="story-title">크루즈에 관심을 갖게 된 이유</h2>
         <p>안녕하세요. 인크루즈(inCruises) 독립 파트너 김도윤입니다.</p>
         <p>여행을 좋아하다 보니 크루즈에 관심을 갖게 됐습니다. 여행을 소개하는 일이 새로운 비즈니스로도 이어질 수 있다는 점이 흥미로웠습니다.</p>
-        <div class="gallery" aria-label="크루즈 여행 사진">
-          <figure><img src="/cruise-partner/port-person.webp" width="1200" height="1200" alt="항구에 정박한 크루즈선과 푸른 하늘" decoding="async" loading="lazy"></figure>
-          <figure><img src="/cruise-partner/travel-drinks.webp" width="1200" height="1200" alt="두 사람이 음료 잔을 들고 있는 모습" decoding="async" loading="lazy"></figure>
-          <figure><img src="/cruise-partner/port-ship.webp" width="1200" height="1200" alt="갑판에서 항구를 배경으로 휴대전화를 보는 인물" decoding="async" loading="lazy"></figure>
-          <figure><img src="/cruise-partner/sea-deck.webp" width="1536" height="2048" alt="크루즈선 측면과 파란 바다" decoding="async" loading="lazy"></figure>
-          <figure><img src="/cruise-partner/ocean-wake.webp" width="2048" height="1536" alt="수평선까지 이어지는 크루즈선의 푸른 항적" decoding="async" loading="lazy"></figure>
-          <figure class="dining"><img src="/cruise-partner/ship-dining.webp" width="1536" height="2048" alt="바다가 보이는 선내 식당의 식사" decoding="async" loading="lazy"></figure>
-          <figure class="sea-portrait"><img src="/cruise-partner/ocean-portrait.webp" width="1536" height="2048" alt="갑판 난간에서 바다를 바라보는 인물" decoding="async" loading="lazy"></figure>
-          <figure><img src="/cruise-partner/deck-pool.webp" width="1536" height="2048" alt="크루즈선 야외 수영장" decoding="async" loading="lazy"></figure>
-          <figure class="whirlpool"><img src="/cruise-partner/deck-whirlpool.webp" width="2048" height="1536" alt="기항지 풍경을 바라보며 즐기는 선내 야외 온수 욕조" decoding="async" loading="lazy"></figure>
-        </div>
+        <figure class="sea-feature"><img src="/cruise-partner/ocean-wake.webp" width="2048" height="1536" alt="수평선까지 이어지는 크루즈선의 푸른 항적" decoding="async" loading="lazy"></figure>
         <p class="next-trip">곧 지중해 MSC World Asia 크루즈 탑승을 앞두고 있습니다.</p>
         <p>직접 보고 느낀 여행 이야기와 크루즈의 현실적인 매력을 있는 그대로 나누고 싶습니다.</p>
+        <div class="story-collage" aria-label="바다와 크루즈 여행 사진">
+          <figure class="portrait"><img src="/cruise-partner/ocean-portrait.webp" width="1536" height="2048" alt="갑판 난간에서 바다를 바라보는 인물" decoding="async" loading="lazy"></figure>
+          <figure class="ship"><img src="/cruise-partner/port-person.webp" width="1200" height="1200" alt="항구에 정박한 크루즈선과 푸른 하늘" decoding="async" loading="lazy"></figure>
+          <figure class="port"><img src="/cruise-partner/port-ship.webp" width="1200" height="1200" alt="갑판에서 항구를 배경으로 휴대전화를 보는 인물" decoding="async" loading="lazy"></figure>
+        </div>
       </section>
 
       <section class="section" aria-labelledby="membership-title">
@@ -132,6 +141,22 @@
         <p>인크루즈는 전 세계의 다양한 여행 상품을 살펴보고, 회원 전용 혜택을 활용해 나에게 맞는 여행을 계획할 수 있는 글로벌 여행 멤버십입니다.</p>
         <p>멤버십을 통해 제공되는 리워드 포인트는 이용 조건에 따라 크루즈와 호텔, 리조트 예약에 활용할 수 있습니다. 투어 등 다른 상품은 각각의 예약 조건을 확인해야 합니다.</p>
         <p>저도 여행을 준비하면서 멤버십을 알아가고 있으며, 앞으로 직접 경험한 이야기를 나누고 싶습니다.</p>
+        <div class="photo-strip">
+          <div class="strip-head">
+            <span class="strip-label" id="strip-label">크루즈 선내 풍경</span>
+            <div class="strip-controls" hidden>
+              <button type="button" data-direction="-1" aria-label="이전 사진" aria-controls="strip-track">‹</button>
+              <button type="button" data-direction="1" aria-label="다음 사진" aria-controls="strip-track">›</button>
+            </div>
+          </div>
+          <div class="strip-track" id="strip-track" role="region" aria-labelledby="strip-label" tabindex="0">
+            <figure><img src="/cruise-partner/sea-deck.webp" width="1536" height="2048" alt="크루즈선 측면과 파란 바다" decoding="async" loading="lazy"><figcaption>바다 위의 산책</figcaption></figure>
+            <figure class="dining"><img src="/cruise-partner/ship-dining.webp" width="1536" height="2048" alt="바다가 보이는 선내 식당의 식사" decoding="async" loading="lazy"><figcaption>선내 식사</figcaption></figure>
+            <figure><img src="/cruise-partner/deck-pool.webp" width="1536" height="2048" alt="크루즈선 야외 수영장" decoding="async" loading="lazy"><figcaption>야외 수영장</figcaption></figure>
+            <figure><img src="/cruise-partner/travel-drinks.webp" width="1200" height="1200" alt="두 사람이 음료 잔을 들고 있는 모습" decoding="async" loading="lazy"><figcaption>함께하는 시간</figcaption></figure>
+            <figure class="whirlpool"><img src="/cruise-partner/deck-whirlpool.webp" width="2048" height="1536" alt="기항지 풍경을 바라보며 즐기는 선내 야외 온수 욕조" decoding="async" loading="lazy"><figcaption>갑판에서의 휴식</figcaption></figure>
+          </div>
+        </div>
         <a class="button" href="https://open.kakao.com/o/sLw0B1Fh" target="_blank" rel="noopener noreferrer"><span class="bubble" aria-hidden="true"></span>멤버십 카카오톡 문의</a>
       </section>
 
@@ -168,6 +193,26 @@
         sticky.hidden = entry.isIntersecting && entry.intersectionRatio >= 0.95;
       }, { threshold: [0, 0.95, 1] });
       observer.observe(cta);
+    })();
+    (() => {
+      const track = document.getElementById('strip-track');
+      const controls = document.querySelector('.strip-controls');
+      if (!track || !controls) return;
+      const [prev, next] = controls.querySelectorAll('button');
+      const update = () => {
+        prev.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      };
+      controls.hidden = false;
+      controls.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-direction]');
+        if (!button) return;
+        const step = track.firstElementChild.getBoundingClientRect().width + 10;
+        track.scrollBy({left: Number(button.dataset.direction) * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      });
+      track.addEventListener('scroll', update, {passive: true});
+      window.addEventListener('resize', update);
+      update();
     })();
   </script>
 </body>
