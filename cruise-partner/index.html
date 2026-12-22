@@ -65,6 +65,16 @@
     .sticky .bubble{width:26px;height:26px;border-radius:7px}
     .sticky .bubble::before{width:21px;height:17px;font-size:7px}
     @media(min-width:540px){body{padding-top:44px}.page{border-radius:34px 34px 22px 22px;border:8px solid #242424;box-shadow:0 8px 48px #0002}.cover{border-radius:26px 26px 0 0}.content{padding-inline:30px}}
+    @media(min-width:768px){
+      :root{--width:740px}
+      .page{width:calc(100% - 48px)}
+      .cover img{aspect-ratio:4/3;object-position:center 58%}
+      .profile{padding-inline:44px}
+      .content{padding-inline:44px}
+      .section p{font-size:17px}
+      .section h2,.gallery-section h2{font-size:24px}
+      .gallery{gap:8px}
+    }
     @media(max-width:360px){.content{padding-inline:20px}.profile{padding-inline:20px}.section h2{font-size:20px}}
     @media(prefers-reduced-motion:reduce){.button{transition:none}}
   </style>
