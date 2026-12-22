@@ -195,7 +195,8 @@ const CRUISE_PARTNER_PUBLIC_PATHS = new Set([
   '/cruise-partner/ship-dining.webp',
   '/cruise-partner/ocean-portrait.webp',
   '/cruise-partner/deck-pool.webp',
-  '/cruise-partner/deck-whirlpool.webp'
+  '/cruise-partner/deck-whirlpool.webp',
+  '/cruise-partner/mediterranean-sunset-reference.webp'
 ]);
 
 export async function onRequest(context) {
