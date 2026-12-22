@@ -52,36 +52,28 @@
     .section.story-chapter .travel-route{font-weight:700;line-height:1.6;letter-spacing:-.035em;color:var(--text);border-block:1px solid var(--line);padding:12px 0;margin:22px 0}
     .travel-route span{color:#9c9c9a;margin-inline:3px}
     .journey-showcase .journey-carousel{margin-top:30px}
-    /* Chapters 3–4: personal story, next voyage and independent partnership */
-    .family-story{border-top:1px solid var(--line);padding-top:44px}
-    .section.story-chapter .chapter-head{font-size:clamp(30px,8vw,40px);line-height:1.23;letter-spacing:-.055em;font-weight:750;margin-bottom:26px;text-wrap:balance}
-    .family-story .family-notes{display:grid;gap:0;margin:28px 0 24px;border-block:1px solid var(--line)}
-    .family-note{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:19px 0}
-    .family-note+.family-note{border-top:1px solid var(--line)}
-    .family-note strong{font-size:17px;line-height:1.5;letter-spacing:-.025em}
-    .section.story-chapter .family-note p{font-size:16px;line-height:1.65;color:#d0d0ce;margin:0}
-    .section.story-chapter .story-emphasis{font-weight:550;color:var(--text)}
-    .next-voyage{margin:36px -8px 0;overflow:hidden;border:1px solid #404446;border-radius:18px;background:#29343c}
-    .voyage-photo{position:relative;margin:0}
-    .voyage-photo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center}
-    .voyage-photo figcaption{padding:7px 12px;background:#20282e;color:#d5dce2;line-height:1.5;font-size:11px;text-align:right}
-    .voyage-copy{padding:24px 22px 27px}
-    .voyage-copy h3{font-size:24px;letter-spacing:-.04em;line-height:1.35;margin:0 0 12px;color:#f5f8fa}
-    .section.story-chapter .voyage-copy p{font-size:15px;line-height:1.75;color:#e3e8eb}
-    .partner-story{border-top:1px solid var(--line);padding-top:44px}
-    .partner-story .chapter-head .accent{display:block;color:#b6d4e9}
-    .membership-note{margin:28px 0 30px;padding:18px 0 18px 16px;border-left:2px solid #86aac3}
-    .membership-note h3,.partner-fit h3{font-size:18px;line-height:1.45;letter-spacing:-.035em;margin:0 0 9px}
-    .section.story-chapter .membership-note p{font-size:15px;line-height:1.75;color:#d0d0ce}
-    .partner-fit{margin:32px 0}
-    .partner-fit ul{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-    .partner-fit li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:12px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:550;line-height:1.5;color:#f1f1ef;letter-spacing:-.028em}
-    .partner-fit li::before{content:"";width:6px;height:6px;border-radius:50%;background:#b6d4e9;margin-top:9px;justify-self:center}
-    .partner-invite{margin:38px -8px 0;padding:26px 22px;background:#2c3033;border:1px solid #41484e;border-radius:17px}
-    .partner-invite h3{font-size:clamp(21px,5.8vw,27px);margin:0 0 15px;line-height:1.4;letter-spacing:-.045em}
-    .section.story-chapter .partner-invite p{font-size:16px;line-height:1.75;color:#e1e3e5}
-    .partner-invite .button{margin-top:22px;background:#f5f5f2}
-    .section.story-chapter.partner-story{margin-bottom:38px}
+    /* Wide editorial sections inspired by the existing partner landing page. */
+    .section.story-chapter.family-story{margin:0 -28px;padding:56px 0 0;background:#f3f7fc;color:#0b1524;text-align:center}
+    .family-story .story-copy{padding:0 24px 40px}
+    .section.story-chapter.family-story h2,.section.story-chapter.partner-story h2{font-size:clamp(29px,8.4vw,46px);line-height:1.2;letter-spacing:-.055em;font-weight:800;margin:0 0 24px;text-wrap:balance}
+    .family-story h2 span{color:#205ed2}
+    .section.story-chapter.family-story p{color:#35475e;font-size:16px;line-height:1.75;letter-spacing:-.03em}
+    .section.story-chapter.family-story p+p{margin-top:11px}
+    .world-asia-photo{margin:0;background:#e7edf4}
+    .world-asia-photo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center;background:#d9e1e9}
+    .world-asia-photo figcaption{padding:9px 14px;color:#506176;font-size:11px;line-height:1.45;text-align:right}
+    .section.story-chapter.partner-story{margin:0 -28px 38px;text-align:center}
+    .partner-intro{background:#071b33;color:#fff;padding:64px 24px}
+    .partner-intro h2 span{color:#9cd4ff}
+    .section.story-chapter .partner-intro p{font-size:16px;color:#dce8f3;line-height:1.65}
+    .partner-explainer{background:#fff;color:#0b1524;padding:56px 24px}
+    .partner-explainer h3,.partner-ask h3{margin:0 0 24px;line-height:1.24;letter-spacing:-.055em;font-size:clamp(26px,7.5vw,39px);font-weight:780;text-wrap:balance}
+    .partner-explainer h3{color:#174fb5}
+    .section.story-chapter .partner-explainer p{max-width:540px;margin-inline:auto;color:#3c4b5e;font-size:16px;line-height:1.75}
+    .partner-ask{background:#164da7;color:#fff;padding:60px 24px}
+    .section.story-chapter .partner-ask p{font-size:16px;color:#eef4ff;line-height:1.75}
+    .partner-ask .button{max-width:400px;margin:28px auto 0;background:#fff;color:#122644}
+    .partner-ask .button:hover{background:#e9f0ff}
     .journey-carousel{margin-inline:-8px}
     .journey-frame{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:16px;background:#303030;touch-action:pan-y}
     .journey-slide{position:absolute;inset:0;opacity:0;transition:opacity .65s ease;pointer-events:none}
@@ -136,17 +128,12 @@
       .story-chapter .sea-feature,.story-chapter .story-picture{margin:36px -20px 0}
       .sea-feature img{aspect-ratio:16/8}
       .story-picture img{aspect-ratio:16/9}
-      .family-story,.partner-story{padding-top:58px}
-      .section.story-chapter .chapter-head{font-size:40px}
-      .family-note{grid-template-columns:124px minmax(0,1fr);gap:20px;align-items:baseline;padding:21px 0}
-      .section.story-chapter .family-note p{font-size:17px}
-      .next-voyage,.partner-invite{margin-inline:-20px}
-      .voyage-photo img{aspect-ratio:16/9}
-      .voyage-copy{padding:30px 32px 34px}
-      .voyage-copy h3{font-size:29px}
-      .section.story-chapter .voyage-copy p,.section.story-chapter .membership-note p,.section.story-chapter .partner-invite p{font-size:17px}
-      .partner-fit li{font-size:18px}
-      .partner-invite{padding:32px}
+      .section.story-chapter.family-story,.section.story-chapter.partner-story{margin-inline:-44px}
+      .section.story-chapter.family-story{padding-top:76px}
+      .family-story .story-copy{padding:0 40px 52px}
+      .world-asia-photo img{aspect-ratio:16/9}
+      .partner-intro,.partner-explainer,.partner-ask{padding:84px 44px}
+      .section.story-chapter.family-story p,.section.story-chapter .partner-intro p,.section.story-chapter .partner-explainer p,.section.story-chapter .partner-ask p{font-size:18px}
       .section.story-chapter.partner-story{margin-bottom:44px}
       .journey-carousel{margin-inline:-20px}
       .journey-frame{aspect-ratio:16/10}
@@ -156,7 +143,8 @@
       .section p{font-size:17px}
       .section h2{font-size:24px}
     }
-    @media(max-width:360px){.content{padding-inline:20px}.profile{padding-inline:20px}.section h2{font-size:20px}.section.story-chapter h2{font-size:23px}.journey-dot{width:25px}}
+    @media(min-width:540px) and (max-width:767px){.section.story-chapter.family-story,.section.story-chapter.partner-story{margin-inline:-30px}}
+    @media(max-width:360px){.section.story-chapter.family-story,.section.story-chapter.partner-story{margin-inline:-20px}.content{padding-inline:20px}.profile{padding-inline:20px}.section h2{font-size:20px}.section.story-chapter h2{font-size:23px}.journey-dot{width:25px}}
     @media(prefers-reduced-motion:reduce){.button,.journey-slide,.journey-dot span{transition:none}}
   </style>
 </head>
@@ -239,55 +227,30 @@
 
       <section class="section story-chapter family-story" aria-labelledby="family-title">
         <div class="story-copy">
-          <h2 class="chapter-head" id="family-title">저만의 여행으로<br>끝나지 않았습니다</h2>
-          <p>첫 크루즈를 다녀온 이후, 저뿐만 아니라 가족들도 크루즈 여행을 경험하고 준비하게 됐습니다.</p>
-          <div class="family-notes">
-            <div class="family-note">
-              <strong>친척분들의 여행</strong>
-              <p>인크루즈 멤버십을 통해 직접 크루즈 여행을 다녀오셨습니다.</p>
-            </div>
-            <div class="family-note">
-              <strong>어머니의 여행</strong>
-              <p>어머니도 멤버십에 가입하셔서 앞으로 떠날 여행을 계획하고 계세요.</p>
-            </div>
-          </div>
-          <p class="story-emphasis">예전에는 크루즈가 저와 거리가 먼 여행이라고 생각했는데, 이제는 가족들과 다음 여행을 이야기하고 있습니다.</p>
+          <h2 id="family-title">처음엔 저만 타봤는데<br><span>이제는 가족들도</span></h2>
+          <p>친척분들도 인크루즈 멤버십으로 크루즈 여행을 다녀오셨습니다.</p>
+          <p>어머니도 가입하셔서 다음 여행을 계획하고 계세요.</p>
         </div>
-        <div class="next-voyage">
-          <figure class="voyage-photo">
-            <img src="/cruise-partner/mediterranean-sunset-reference.webp" width="1536" height="1024" alt="석양으로 물든 바다와 크루즈 갑판을 표현한 이미지" decoding="async" loading="lazy">
-            <figcaption>지중해 여행 예정 참고 이미지 · AI 생성</figcaption>
-          </figure>
-          <div class="voyage-copy">
-            <h3>다음 여행은 지중해입니다<br>MSC World Asia</h3>
-            <p>이번에는 MSC World Asia를 타고 지중해로 떠날 준비를 하고 있습니다. 아시아 크루즈와는 무엇이 다를지, 선내 생활부터 기항지까지 직접 경험하고 사진과 영상으로 남겨보려고 합니다.</p>
-          </div>
-        </div>
+        <figure class="world-asia-photo">
+          <img src="https://www.datocms-assets.com/55385/1789382602-final-sea-trials-chantiers-de-l-atlantique-and-askopia_photo-credits-chantiers-de-l-atlantiqueaskopia-for-drone-imagery-chantiers-de-l-atlantiquebernard-biger-for-remaining-images.jpg?auto=format" alt="MSC World Asia 크루즈선 해상 시운전 사진" decoding="async" loading="lazy">
+          <figcaption>MSC World Asia · Chantiers de l’Atlantique / Askopia (MSC Cruises 보도자료)</figcaption>
+        </figure>
       </section>
 
       <section class="section story-chapter partner-story" aria-labelledby="partner-title">
-        <div class="story-copy">
-          <h2 class="chapter-head" id="partner-title">여행을 좋아하는 것과<br><span class="accent">여행을 사업으로<br>바라보는 것</span></h2>
-          <p>처음에는 저도 크루즈 여행 자체가 궁금했습니다. 그런데 인크루즈를 알아가면서 여행뿐만 아니라 독립 파트너라는 비즈니스에도 관심을 갖게 됐습니다.</p>
-          <div class="membership-note">
-            <h3>인크루즈(inCruises)란?</h3>
-            <p>전 세계 크루즈와 호텔, 리조트, 투어, 리버크루즈를 이용할 수 있는 글로벌 여행 멤버십입니다. 리워드 포인트와 회원 전용 혜택은 각 멤버십의 이용 조건에 따라 활용할 수 있습니다.</p>
-          </div>
-          <p>독립 파트너는 여행에 관심 있는 분들에게 멤버십을 소개하는 활동을 합니다. 공식 보상 플랜의 판매 및 자격 조건을 충족하면 수익 창출 기회를 가질 수 있습니다.</p>
-          <p>직접 경험한 여행 이야기를 다른 사람들과 나누는 것부터 시작할 수 있다는 점이 좋았습니다. 혼자 여행을 다니는 것과는 또 다른 가능성이라고 생각합니다.</p>
-          <div class="partner-fit">
-            <h3>이런 분들과 이야기해 보고 싶습니다</h3>
-            <ul>
-              <li>본업 외에 새로운 일을 찾고 계신 분</li>
-              <li>여행을 좋아하고 사람들과 소통하는 분</li>
-              <li>영업이나 마케팅 경험을 새로운 시장에서 활용하고 싶은 분</li>
-            </ul>
-          </div>
-          <div class="partner-invite" aria-labelledby="contact-title">
-            <h3 id="contact-title">크루즈 파트너는<br>실제로 어떤 일을 할까요?</h3>
-            <p>멤버십과 파트너 활동은 어떻게 다른지, 평소 어떤 활동을 하는지, 본업과 병행할 수 있는지 궁금하시다면 편하게 이야기 나눠요. 가입을 결정하기 전에 공식 자료와 제 여행 경험을 바탕으로 설명해 드리겠습니다.</p>
-            <a class="button" href="https://open.kakao.com/o/sLw0B1Fh" target="_blank" rel="noopener noreferrer"><span class="bubble" aria-hidden="true"></span>크루즈 파트너 이야기 나누기</a>
-          </div>
+        <div class="partner-intro">
+          <h2 id="partner-title">제가 다녀온 여행이<br><span>제 일이 될 수 있다면?</span></h2>
+          <p>인크루즈를 알면서 여행만 하는 게 아니라<br class="desktop-break"> 파트너로도 활동할 수 있다는 걸 알게 됐습니다.</p>
+        </div>
+        <div class="partner-explainer">
+          <h3>여행하고<br>여행을 알리는 일</h3>
+          <p>인크루즈는 크루즈, 호텔, 리조트, 투어, 리버크루즈를 다루는 글로벌 여행 멤버십입니다. 리워드 포인트와 회원 혜택은 이용 조건에 맞게 활용할 수 있습니다.</p>
+          <p>독립 파트너는 관심 있는 사람들에게 멤버십을 소개합니다. 공식 보상 플랜의 판매 및 자격 조건에 따라 수익을 얻을 기회가 있습니다.</p>
+        </div>
+        <div class="partner-ask">
+          <h3>여행이 좋고<br>새로운 일도 찾고 있다면</h3>
+          <p>파트너는 무슨 일을 하는지,<br>본업과 병행할 수 있는지.<br>궁금한 것부터 편하게 물어보세요.</p>
+          <a class="button" href="https://open.kakao.com/o/sLw0B1Fh" target="_blank" rel="noopener noreferrer"><span class="bubble" aria-hidden="true"></span>카카오톡으로 이야기 나누기</a>
         </div>
       </section>
       <section class="notice" aria-labelledby="notice-title">
